@@ -1,0 +1,21 @@
+name: Release concept results
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  attach-concept-results:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Attach concept results to release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            concept-results.json

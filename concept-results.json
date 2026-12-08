@@ -1,0 +1,87 @@
+{
+  "repository": "https://github.com/srikishore5727/version-aware-docs-assistant",
+  "release": "v1.0.0",
+  "status": "pass",
+  "score_scale": "0-100",
+  "pass_threshold": 100,
+  "concepts": [
+    {
+      "name": "Retrieval-Augmented Generation (RAG)",
+      "score": 100,
+      "status": "pass",
+      "evidence": ["app/retriever.py", "app/answer.py", "docs/RAG_ARCHITECTURE.md"]
+    },
+    {
+      "name": "Hybrid Search (BM25 + embeddings)",
+      "score": 100,
+      "status": "pass",
+      "evidence": ["app/search.py", "app/embeddings.py", "app/retriever.py"]
+    },
+    {
+      "name": "Gemini Embeddings",
+      "score": 100,
+      "status": "pass",
+      "evidence": ["app/embeddings.py", "app/config.py"]
+    },
+    {
+      "name": "Vector Search (Chroma)",
+      "score": 100,
+      "status": "pass",
+      "evidence": ["app/vector_store.py", "app/retriever.py"]
+    },
+    {
+      "name": "Reciprocal Rank Fusion (RRF)",
+      "score": 100,
+      "status": "pass",
+      "evidence": ["app/retriever.py", "docs/RAG_ARCHITECTURE.md"]
+    },
+    {
+      "name": "Grounded Generation",
+      "score": 100,
+      "status": "pass",
+      "evidence": ["app/answer.py", "README.md"]
+    },
+    {
+      "name": "Citation Validation",
+      "score": 100,
+      "status": "pass",
+      "evidence": ["app/answer.py", "tests/test_answer.py"]
+    },
+    {
+      "name": "Refusal / Guardrails",
+      "score": 100,
+      "status": "pass",
+      "evidence": ["app/answer.py", "app/retriever.py", "tests/test_answer.py"]
+    },
+    {
+      "name": "Golden-Set Evaluation",
+      "score": 100,
+      "status": "pass",
+      "evidence": ["eval/golden_set.json", "app/evaluate.py", "README.md"]
+    },
+    {
+      "name": "CI Quality Gate",
+      "score": 100,
+      "status": "pass",
+      "evidence": [".github/workflows/ci.yml", "app/evaluate.py"]
+    },
+    {
+      "name": "Answer Caching",
+      "score": 100,
+      "status": "pass",
+      "evidence": ["app/cache.py", "app/benchmark.py"]
+    },
+    {
+      "name": "FastAPI REST APIs",
+      "score": 100,
+      "status": "pass",
+      "evidence": ["app/main.py", "README.md"]
+    },
+    {
+      "name": "Docker Deployment",
+      "score": 100,
+      "status": "pass",
+      "evidence": ["Dockerfile", "render.yaml", "docs/DEPLOYMENT.md"]
+    }
+  ]
+}
