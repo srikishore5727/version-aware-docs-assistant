@@ -129,6 +129,7 @@ same values.
 | Service starts, then restarts repeatedly | Out of memory, or the port was not bound | Check the logs for `Killed` or `Address already in use`; confirm the `CMD` binds `${PORT}`. |
 | `/health` is fine but `/api/ask` returns `not_found` for everything | Index missing or empty | Check `/api/index/status`; redeploy, or open the URL once so `ensure_ready()` rebuilds. |
 | Answers take 30+ seconds every time | Cold start after sleep, or the model is slow | Open the URL first, ask one question, then demo. |
+| Keep-alive workflow fails with `503` from `/health` | GitHub ran the cron after the instance had already slept; Render answers 503 while the container boots | Expected during a cold start - the workflow retries 12 times, 10 s apart. A run that still fails means the service is down: check Render Events and logs. |
 | `403` or `API key not valid` in the logs | Key missing, or the wrong secret name | Re-enter `GEMINI_API_KEY` in the Render dashboard. |
 | Feedback disappears after a deploy | Ephemeral disk on the free plan | Expected; a paid plan with a persistent disk is required for durable feedback. |
 

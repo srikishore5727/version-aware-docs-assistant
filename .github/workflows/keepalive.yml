@@ -1,8 +1,13 @@
 name: Keep the demo awake
 
 # Render's free plan sleeps after ~15 minutes without traffic, and a cold start
-# costs the reader ~40 s. A ping every 10 minutes keeps the instance live inside
-# the free 750 hours, so a link sent to a reviewer opens immediately.
+# costs the reader ~40 s. This pings /health so the instance stays live inside
+# the free 750 hours.
+#
+# GitHub's scheduler is best-effort: a "*/10" cron can be delayed by hours, so a
+# ping sometimes arrives after the instance has already gone to sleep. Render
+# then answers 503 while the container boots, which is not a real outage. Retry
+# until /health is healthy instead of failing on the first 503.
 on:
   schedule:
     - cron: "*/10 * * * *"
@@ -14,6 +19,19 @@ permissions:
 jobs:
   ping:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: Ping /health
-        run: curl -fsS --max-time 90 --retry 2 --retry-delay 5 https://vada-nds8.onrender.com/health
+      - name: Wait for /health to return 200
+        run: |
+          url=https://vada-nds8.onrender.com/health
+          for attempt in $(seq 1 12); do
+            code=$(curl -sS -o /tmp/health.json -w '%{http_code}' --max-time 60 "$url" || true)
+            if [ "$code" = "200" ]; then
+              echo "attempt $attempt: HTTP 200 $(cat /tmp/health.json)"
+              exit 0
+            fi
+            echo "attempt $attempt: HTTP ${code:-000} - instance still waking up, retrying in 10s"
+            sleep 10
+          done
+          echo "::error::/health did not return 200 after 12 attempts"
+          exit 1

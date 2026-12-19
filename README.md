@@ -401,8 +401,10 @@ beyond the `GEMINI_API_KEY` secret.
 
 - Image: `Dockerfile` (Python 3.11, `uvicorn` bound to `$PORT`)
 - Blueprint: `render.yaml` (free plan, Singapore, auto-deploy on `main`)
-- Keep-alive: `.github/workflows/keepalive.yml` pings `/health` every 10 minutes
-  so the free instance does not sleep in front of a reviewer
+- Keep-alive: `.github/workflows/keepalive.yml` pings `/health` on a 10-minute schedule
+  so the free instance does not sleep in front of a reviewer. GitHub may delay
+  scheduled runs, so a ping can land on a sleeping instance: the workflow retries
+  for up to ~14 minutes while Render boots instead of failing on the first 503.
 - Guide: [Deployment](docs/DEPLOYMENT.md) - setup, verification, cold starts, troubleshooting
 
 ## Documentation
